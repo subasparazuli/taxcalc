@@ -111,7 +111,8 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     govInsuranceIncome * 12;
 
   // ---- Deductions ----
-  const allowedLifeIns = Math.min(lifeInsurance + govInsuranceExemption, 40000);
+  const allowedGovIns = Math.min(govInsuranceExemption, 40000);
+  const allowedLifeIns = Math.min(lifeInsurance, 40000 - allowedGovIns);
   const allowedHealthIns = Math.min(healthInsurance, 20000);
   const allowedBuildingIns = Math.min(buildingInsurance, 5000);
 
@@ -121,6 +122,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
 
   let totalDeductions =
     allowedRetirement +
+    allowedGovIns +
     allowedLifeIns +
     allowedHealthIns +
     allowedBuildingIns +
@@ -141,7 +143,15 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
   const breakdownArray: SlabBreakdown[] = [];
   const hasPensionExemption = pensionAmount > 0;
 
-  TAX_SLABS.forEach((slab, idx) => {
+  // Adjust slabs for couple (first slab 600,000, fourth slab 900,000)
+  const currentSlabs = TAX_SLABS.map((s, i) => {
+    if (!isCouple) return s;
+    if (i === 0) return { ...s, limit: 600000 };
+    if (i === 3) return { ...s, limit: 900000 };
+    return s;
+  });
+
+  currentSlabs.forEach((slab, idx) => {
     if (remaining > 0) {
       const taxableAtSlab = Math.min(remaining, slab.limit);
       const isExemptSlab = idx === 0 && hasPensionExemption;
@@ -194,6 +204,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     assessableIncome,
     pfAmount,
     pensionAmount,
+    allowedGovIns,
     allowedLifeIns,
     allowedHealthIns,
     allowedBuildingIns,
@@ -214,6 +225,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
       pensionAmount,
       govInsuranceIncome: govInsuranceIncome * 12,
       citDeduction,
+      govInsuranceExemption: allowedGovIns,
       lifeInsurance: allowedLifeIns,
       healthInsurance: allowedHealthIns,
       buildingInsurance: allowedBuildingIns,

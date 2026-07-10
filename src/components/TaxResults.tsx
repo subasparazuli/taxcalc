@@ -5,9 +5,11 @@ import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/hooks/useAuth';
 import { getSupabaseClient } from '@/lib/supabase/client';
 import { fmt } from '@/lib/tax-engine';
+import { generateTaxPdf } from '@/lib/pdfExport';
 import type { TaxResults, TaxInputs } from '@/lib/types';
 import TaxBreakdown from './TaxBreakdown';
 import Toast from './Toast';
+import { PrintableReport } from './PrintableReport';
 
 interface Props {
   results: TaxResults;
@@ -15,10 +17,11 @@ interface Props {
 }
 
 export default function TaxResultsPanel({ results, inputs }: Props) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { user } = useAuth();
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
+  const printableRef = React.useRef<HTMLDivElement>(null);
 
   const showToast = (type: 'success' | 'error' | 'info', message: string) => {
     setToast({ type, message });
@@ -53,7 +56,7 @@ export default function TaxResultsPanel({ results, inputs }: Props) {
       const res = await fetch('/api/export/excel', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ inputs, results }),
+        body: JSON.stringify({ inputs, results, lang: lang || 'en' }),
       });
       if (!res.ok) throw new Error('Export failed');
       const blob = await res.blob();
@@ -69,22 +72,12 @@ export default function TaxResultsPanel({ results, inputs }: Props) {
   };
 
   const handlePdfExport = async () => {
+    if (!printableRef.current) return;
     try {
-      const res = await fetch('/api/export/pdf', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ inputs, results }),
-      });
-      if (!res.ok) throw new Error('Export failed');
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Tax_Calculation_Report.pdf';
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch {
-      showToast('error', 'PDF export failed. Please try again.');
+      await generateTaxPdf(printableRef.current);
+    } catch (error: any) {
+      console.error(error);
+      showToast('error', 'Export failed: ' + error.message);
     }
   };
 
@@ -164,6 +157,8 @@ export default function TaxResultsPanel({ results, inputs }: Props) {
 
       {/* Breakdown */}
       <TaxBreakdown breakdown={results.breakdownArray} />
+
+      <PrintableReport ref={printableRef} inputs={inputs} results={results} lang={lang || 'en'} />
     </>
   );
 }

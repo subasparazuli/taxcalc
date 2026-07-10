@@ -71,6 +71,7 @@ export interface TaxResults {
   // Computed deductions
   pfAmount: number;           // total (employee + employer)
   pensionAmount: number;
+  allowedGovIns: number;
   allowedLifeIns: number;
   allowedHealthIns: number;
   allowedBuildingIns: number;
@@ -95,6 +96,7 @@ export interface TaxResults {
     pensionAmount: number;
     govInsuranceIncome: number;
     citDeduction: number;
+    govInsuranceExemption: number;
     lifeInsurance: number;
     healthInsurance: number;
     buildingInsurance: number;
