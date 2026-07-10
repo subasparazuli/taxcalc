@@ -17,25 +17,25 @@ interface Props {
 const FONT = "'Noto Sans Devanagari', Inter, Arial, sans-serif";
 
 const clr = {
-  white:      '#ffffff',
-  body:       '#1e293b',
-  slate50:    '#f8fafc',
-  slate100:   '#f1f5f9',
-  slate200:   '#e2e8f0',
-  slate300:   '#cbd5e1',
-  slate500:   '#64748b',
-  slate600:   '#475569',
-  blue100:    '#dbeafe',
-  blue600:    '#2563eb',
-  blue700:    '#1d4ed8',
-  green500:   '#10b981',
-  green50:    '#ecfdf5',
-  green700:   '#047857',
-  red600:     '#dc2626',
-  red50:      '#fef2f2',
-  red700:     '#b91c1c',
-  amber50:    '#fffbeb',
-  amber600:   '#d97706',
+  white: '#ffffff',
+  body: '#1e293b',
+  slate50: '#f8fafc',
+  slate100: '#f1f5f9',
+  slate200: '#e2e8f0',
+  slate300: '#cbd5e1',
+  slate500: '#64748b',
+  slate600: '#475569',
+  blue100: '#dbeafe',
+  blue600: '#2563eb',
+  blue700: '#1d4ed8',
+  green500: '#10b981',
+  green50: '#ecfdf5',
+  green700: '#047857',
+  red600: '#dc2626',
+  red50: '#fef2f2',
+  red700: '#b91c1c',
+  amber50: '#fffbeb',
+  amber600: '#d97706',
 };
 
 const BORDER = `1px solid ${clr.slate300}`;
@@ -94,26 +94,26 @@ export const PrintableReport = forwardRef<HTMLDivElement, Props>(
     const r = results.details;
 
     const incomeRows: [string, string][] = [
-      [t('monthly_salary').replace(' (रु.)', ''),                                      fmt(r.yearlyBasic)],
+      [t('monthly_salary').replace(' (रु.)', ''), fmt(r.yearlyBasic)],
       [t('festival_expense').replace(' (स्वत: गणना)', '').replace(' (auto-calculated)', ''), fmt(r.festivalExpense)],
-      [t('other_allowance').replace(' (रु.)', ''),                                     fmt(r.otherAllowance)],
-      [t('dearness_allowance').replace(' (रु.)', ''),                                  fmt(r.yearlyDearness)],
-      [t('uniform_allowance').replace(' (रु.)', ''),                                   fmt(r.yearlyUniform)],
-      [t('gov_insurance_income').replace(' (रु.)', ''),                                fmt(r.govInsuranceIncome)],
-      [t('pf_deduction') + (isNp ? ' (रोजगारदाता)' : ' (Employer)'),                  fmt(r.pfAmount / 2)],
-      [t('pension_fund'),                                                               fmt(r.pensionAmount)],
+      [t('other_allowance').replace(' (रु.)', ''), fmt(r.otherAllowance)],
+      [t('dearness_allowance').replace(' (रु.)', ''), fmt(r.yearlyDearness)],
+      [t('uniform_allowance').replace(' (रु.)', ''), fmt(r.yearlyUniform)],
+      [t('gov_insurance_income').replace(' (रु.)', ''), fmt(r.govInsuranceIncome)],
+      [t('pf_deduction') + (isNp ? ' (रोजगारदाता)' : ' (Employer)'), fmt(r.pfAmount / 2)],
+      [t('pension_fund'), fmt(r.pensionAmount)],
     ];
 
     const deductionRows: [string, string][] = [
-      [t('pf_deduction') + (isNp ? ' (कुल)' : ' (Total)'),                                                  fmt(r.pfAmount)],
-      [t('cit_deduction').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),                        fmt(r.citDeduction)],
-      [t('life_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),                      fmt(r.lifeInsurance)],
-      [t('gov_insurance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),             fmt(r.govInsuranceExemption)],
-      [t('health_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),                    fmt(r.healthInsurance)],
-      [t('building_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),                  fmt(r.buildingInsurance)],
+      [t('pf_deduction') + (isNp ? ' (कुल)' : ' (Total)'), fmt(r.pfAmount)],
+      [t('cit_deduction').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.citDeduction)],
+      [t('life_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.lifeInsurance)],
+      [t('gov_insurance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.govInsuranceExemption)],
+      [t('health_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.healthInsurance)],
+      [t('building_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.buildingInsurance)],
       [t('remote_area').replace(' (वर्ग)', '').replace(' (Category)', '') + (isNp ? ' छुट' : ' Exemption'), fmt(r.remoteAreaDeduction)],
-      [t('foreign_allowance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),         fmt(r.foreignAllowanceExemption)],
-      [t('other_exemptions').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''),                    fmt(r.otherExemptions)],
+      [t('foreign_allowance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.foreignAllowanceExemption)],
+      [t('other_exemptions').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.otherExemptions)],
     ];
 
     return (
@@ -142,18 +142,18 @@ export const PrintableReport = forwardRef<HTMLDivElement, Props>(
           marginBottom: '1.5rem',
           fontFamily: FONT,
         }}>
-          <div style={{ fontSize: '1.25rem', fontWeight: 700, fontFamily: FONT }}>
+          {/* <div style={{ fontSize: '1.25rem', fontWeight: 700, fontFamily: FONT }}>
             {isNp ? 'नेपाल सरकार' : 'Government of Nepal'}
           </div>
           <div style={{ fontSize: '0.85rem', color: clr.blue100, marginTop: '0.2rem', fontFamily: FONT }}>
             {isNp
               ? 'अर्थ मन्त्रालय — आन्तरिक राजस्व विभाग'
               : 'Ministry of Finance — Inland Revenue Department'}
-          </div>
+          </div> */}
           <div style={{ fontSize: '1.1rem', fontWeight: 600, marginTop: '0.5rem', fontFamily: FONT }}>
             {isNp
-              ? 'आयकर गणना रिपोर्ट — आ.व. २०८२/८३'
-              : 'Income Tax Calculation Report — FY 2082/83'}
+              ? 'आयकर गणना रिपोर्ट'
+              : 'Income Tax Calculation Report'}
           </div>
         </div>
 

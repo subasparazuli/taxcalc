@@ -99,7 +99,7 @@ export const DESIGNATION_SALARY_MAP: Record<string, number> = {
   'शाखा अधिकृत': 43689,
   'अधिकृत': 43689,
   'सहायक': 43689,
-  'नायब सुब्बा': 34730,
+  'नायब सुब्बा/लेखापाल': 34730,
   'प्राविधिक सहायक': 34730,
   'कम्प्युटर अपरेटर': 34730,
   'खरिदार': 32902,
@@ -119,9 +119,9 @@ export const GOV_FIXED_VALUES = {
 
 // Tax slabs (FY 2082/83)
 export const TAX_SLABS = [
-  { limit: 500000,  rate: 0.01 },
-  { limit: 200000,  rate: 0.10 },
-  { limit: 300000,  rate: 0.20 },
+  { limit: 500000, rate: 0.01 },
+  { limit: 200000, rate: 0.10 },
+  { limit: 300000, rate: 0.20 },
   { limit: 1000000, rate: 0.30 },
   { limit: 3000000, rate: 0.36 },
   // Remaining above 50L: 39%
@@ -152,16 +152,16 @@ export const LEVELS = [
 ];
 
 export const NEPALI_MONTHS = [
-  { value: 1,  en: 'Shrawan',  np: 'श्रावण' },
-  { value: 2,  en: 'Bhadra',   np: 'भाद्र' },
-  { value: 3,  en: 'Ashwin',   np: 'आश्विन' },
-  { value: 4,  en: 'Kartik',   np: 'कार्तिक' },
-  { value: 5,  en: 'Mangsir',  np: 'मंसिर' },
-  { value: 6,  en: 'Poush',    np: 'पौष' },
-  { value: 7,  en: 'Magh',     np: 'माघ' },
-  { value: 8,  en: 'Falgun',   np: 'फाल्गुन' },
-  { value: 9,  en: 'Chaitra',  np: 'चैत्र' },
+  { value: 1, en: 'Shrawan', np: 'श्रावण' },
+  { value: 2, en: 'Bhadra', np: 'भाद्र' },
+  { value: 3, en: 'Ashwin', np: 'आश्विन' },
+  { value: 4, en: 'Kartik', np: 'कार्तिक' },
+  { value: 5, en: 'Mangsir', np: 'मंसिर' },
+  { value: 6, en: 'Poush', np: 'पौष' },
+  { value: 7, en: 'Magh', np: 'माघ' },
+  { value: 8, en: 'Falgun', np: 'फाल्गुन' },
+  { value: 9, en: 'Chaitra', np: 'चैत्र' },
   { value: 10, en: 'Baishakh', np: 'बैशाख' },
-  { value: 11, en: 'Jestha',   np: 'जेठ' },
-  { value: 12, en: 'Ashadh',   np: 'आषाढ' },
+  { value: 11, en: 'Jestha', np: 'जेठ' },
+  { value: 12, en: 'Ashadh', np: 'आषाढ' },
 ] as const;
