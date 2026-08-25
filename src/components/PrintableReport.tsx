@@ -176,14 +176,14 @@ export const PrintableReport = forwardRef<HTMLDivElement, Props>(
               <tr>
                 <td style={td({ backgroundColor: clr.slate50, fontWeight: 600 })}>{t('gender')}</td>
                 <td style={td()}>{t(inputs.gender)}</td>
-                <td style={td({ backgroundColor: clr.slate50, fontWeight: 600 })}>{t('marital_status')}</td>
-                <td style={td()}>{t(inputs.maritalStatus)}</td>
-              </tr>
-              <tr>
                 <td style={td({ backgroundColor: clr.slate50, fontWeight: 600 })}>{t('disability')}</td>
                 <td style={td()}>{t(inputs.disability)}</td>
+              </tr>
+              <tr>
                 <td style={td({ backgroundColor: clr.slate50, fontWeight: 600 })}>{t('resident_status')}</td>
                 <td style={td()}>{t(inputs.residentStatus.replace('-', '_'))}</td>
+                <td style={td({ backgroundColor: clr.slate50, fontWeight: 600 })}></td>
+                <td style={td()}></td>
               </tr>
               {inputs.sector === 'gov' && (
                 <tr>

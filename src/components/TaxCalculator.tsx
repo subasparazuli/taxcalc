@@ -20,7 +20,7 @@ const DEFAULT_INPUTS: TaxInputs = {
   sector: 'gov',
   panNo: '',
   gender: 'male',
-  maritalStatus: 'single',
+
   disability: 'no',
   residentStatus: 'resident',
   designation: '',
@@ -233,17 +233,7 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
               </select>
             </FormGroup>
 
-            <FormGroup id="maritalStatus" label={t('marital_status')}>
-              <select
-                id="maritalStatus"
-                className="form-select"
-                value={inputs.maritalStatus}
-                onChange={(e) => set('maritalStatus', e.target.value as TaxInputs['maritalStatus'])}
-              >
-                <option value="single">{t('single')}</option>
-                <option value="couple">{t('couple')}</option>
-              </select>
-            </FormGroup>
+
 
             <FormGroup id="disability" label={t('disability')}>
               <select

@@ -122,7 +122,7 @@ export const GOV_FIXED_VALUES = {
 } as const;
 
 // Tax slabs (FY 2083/84)
-// Single: 1st slab 10,00,000 | Couple: 1st slab 12,00,000
+// 1st slab 10,00,000 @ 1%
 export const TAX_SLABS = [
   { limit: 1000000, rate: 0.01 },   // Up to 10 lakh @ 1%
   { limit: 500000, rate: 0.10 },    // Next 5 lakh @ 10%

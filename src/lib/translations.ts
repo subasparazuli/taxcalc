@@ -43,9 +43,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     gender: 'Gender',
     male: 'Male',
     female: 'Female',
-    marital_status: 'Marital Status',
-    single: 'Single',
-    couple: 'Couple',
+
     disability: 'Disability',
     yes: 'Yes',
     no: 'No',
@@ -163,9 +161,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     gender: 'लिङ्ग',
     male: 'पुरुष',
     female: 'महिला',
-    marital_status: 'पारिवारिक अवस्था',
-    single: 'एकल',
-    couple: 'दम्पत्ति',
+
     disability: 'अपाङ्गता',
     yes: 'हो',
     no: 'होइन',

@@ -10,7 +10,7 @@ export interface TaxInputs {
   sector: Sector;
   panNo: string;
   gender: 'male' | 'female';
-  maritalStatus: 'single' | 'couple';
+
   disability: 'yes' | 'no';
   residentStatus: 'resident' | 'non-resident';
 

@@ -9,7 +9,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
   const {
     sector,
     gender,
-    maritalStatus,
+
     disability,
     residentStatus,
     basicSalary,
@@ -41,7 +41,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     remoteArea,
   } = inputs;
 
-  const isCouple = maritalStatus === 'couple';
+
   const isFemale = gender === 'female';
   const hasDisability = disability === 'yes';
   const isResident = residentStatus === 'resident';
@@ -160,7 +160,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     foreignAllowanceExemption +
     otherExemptions;
 
-  const baseLimit = isCouple ? 1200000 : 1000000;
+  const baseLimit = 1000000;
   if (hasDisability) {
     totalDeductions += baseLimit * 0.5;
   }
@@ -173,12 +173,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
   const breakdownArray: SlabBreakdown[] = [];
   const hasPensionExemption = pensionAmount > 0;
 
-  // Adjust slabs for couple (first slab 12,00,000)
-  const currentSlabs = TAX_SLABS.map((s, i) => {
-    if (!isCouple) return s;
-    if (i === 0) return { ...s, limit: 1200000 };
-    return s;
-  });
+  const currentSlabs = [...TAX_SLABS];
 
   currentSlabs.forEach((slab, idx) => {
     if (remaining > 0) {

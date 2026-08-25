@@ -80,8 +80,8 @@ export async function POST(req: NextRequest) {
     // Personal Details
     sectionHeader(t('personal_details'));
     addRow([t('pan_no'), inputs.panNo || '-', t('employment_sector'), t(`sector_${inputs.sector}`)], false, 'FFFFFFFF');
-    addRow([t('gender'), t(inputs.gender), t('marital_status'), t(inputs.maritalStatus)], false, 'FFF8FAFC');
-    addRow([t('disability'), t(inputs.disability), t('resident_status'), t(inputs.residentStatus.replace('-', '_'))], false, 'FFFFFFFF');
+    addRow([t('gender'), t(inputs.gender), t('disability'), t(inputs.disability)], false, 'FFF8FAFC');
+    addRow([t('resident_status'), t(inputs.residentStatus.replace('-', '_')), '', ''], false, 'FFFFFFFF');
     if (inputs.sector === 'gov') {
       addRow([t('designation'), inputs.designation || '-', t('level'), inputs.level || '-'], false, 'FFF8FAFC');
     }
