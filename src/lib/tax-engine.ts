@@ -1,8 +1,8 @@
 // =============================================================================
 // Pure tax calculation engine — no DOM dependencies
-// Ported from calculator.js, fully typed with TypeScript
+// FY 2083/84 — Fully typed with TypeScript
 // =============================================================================
-import { TAX_SLABS } from './constants';
+import { TAX_SLABS, GOV_FIXED_VALUES } from './constants';
 import type { TaxInputs, TaxResults, SlabBreakdown } from './types';
 
 export function calculateTax(inputs: TaxInputs): TaxResults {
@@ -20,6 +20,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     technicalGrade,
     festivalMonth,
     otherAllowance,
+    performanceIncentive,
     dearnessAllowance,
     uniformAllowance,
     govInsuranceIncome,
@@ -32,6 +33,10 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     buildingInsurance,
     govInsuranceExemption,
     foreignAllowanceExemption,
+    childEducationFee,
+    donationCharity,
+    pmDisasterFund,
+    startupSeedCapital,
     otherExemptions,
     remoteArea,
   } = inputs;
@@ -89,10 +94,11 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
   const yearlyDearness = sector !== 'private' ? dearnessAllowance * 12 : 0;
   const yearlyUniform = sector !== 'private' ? uniformAllowance : 0;
 
-  // ---- Remote area exemption ----
+  // ---- Remote area exemption (FY 2083/84) ----
+  // क=50,000, ख=40,000, ग=30,000, घ=20,000, ङ=10,000
   let remoteAreaDeduction = 0;
   if (sector === 'gov') {
-    if (remoteArea === 'A') remoteAreaDeduction = 500000;
+    if (remoteArea === 'A') remoteAreaDeduction = 50000;
     else if (remoteArea === 'B') remoteAreaDeduction = 40000;
     else if (remoteArea === 'C') remoteAreaDeduction = 30000;
     else if (remoteArea === 'D') remoteAreaDeduction = 20000;
@@ -103,6 +109,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
   const assessableIncome =
     yearlyBasic +
     festivalExpense +
+    performanceIncentive * 12 +
     otherAllowance +
     yearlyDearness +
     yearlyUniform +
@@ -114,11 +121,30 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
   const allowedGovIns = Math.min(govInsuranceExemption, 40000);
   const allowedLifeIns = Math.min(lifeInsurance, 40000 - allowedGovIns);
   const allowedHealthIns = Math.min(healthInsurance, 20000);
-  const allowedBuildingIns = Math.min(buildingInsurance, 5000);
+  const allowedBuildingIns = Math.min(buildingInsurance, GOV_FIXED_VALUES.buildingInsuranceMax);
+
+  // Children education fee: 25% of amount paid, max 25,000
+  const allowedChildEducationFee = Math.min(
+    childEducationFee * GOV_FIXED_VALUES.childEducationFeeRate,
+    GOV_FIXED_VALUES.childEducationFeeMax
+  );
 
   const totalRetirementContribution = pfAmount * 2 + citDeduction + pensionAmount;
   const maxRetirementCap = Math.min(500000, assessableIncome / 3);
   const allowedRetirement = Math.min(totalRetirementContribution, maxRetirementCap);
+
+  // Adjusted taxable income for donation cap calculation
+  const adjustedTaxableIncome = assessableIncome - allowedRetirement;
+  
+  // Donation to charity: min of 3,00,000 or 5% of adjusted taxable income
+  const donationCap = Math.min(300000, adjustedTaxableIncome * 0.05);
+  const allowedDonation = Math.min(donationCharity, donationCap);
+
+  // PM Disaster Relief Fund — full amount deductible
+  const allowedPmFund = pmDisasterFund;
+
+  // Startup seed capital — max 1,00,000 per business
+  const allowedStartup = Math.min(startupSeedCapital, 100000);
 
   let totalDeductions =
     allowedRetirement +
@@ -126,28 +152,31 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     allowedLifeIns +
     allowedHealthIns +
     allowedBuildingIns +
+    allowedChildEducationFee +
+    allowedDonation +
+    allowedPmFund +
+    allowedStartup +
     remoteAreaDeduction +
     foreignAllowanceExemption +
     otherExemptions;
 
-  const baseLimit = isCouple ? 600000 : 500000;
+  const baseLimit = isCouple ? 1200000 : 1000000;
   if (hasDisability) {
     totalDeductions += baseLimit * 0.5;
   }
 
   const taxableIncome = Math.max(0, assessableIncome - totalDeductions);
 
-  // ---- Tax slabs ----
+  // ---- Tax slabs (FY 2083/84) ----
   let tax = 0;
   let remaining = taxableIncome;
   const breakdownArray: SlabBreakdown[] = [];
   const hasPensionExemption = pensionAmount > 0;
 
-  // Adjust slabs for couple (first slab 600,000, fourth slab 900,000)
+  // Adjust slabs for couple (first slab 12,00,000)
   const currentSlabs = TAX_SLABS.map((s, i) => {
     if (!isCouple) return s;
-    if (i === 0) return { ...s, limit: 600000 };
-    if (i === 3) return { ...s, limit: 900000 };
+    if (i === 0) return { ...s, limit: 1200000 };
     return s;
   });
 
@@ -173,13 +202,13 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     }
   });
 
-  // Above 50L: 39%
+  // Above 40L: 29%
   if (remaining > 0) {
-    const taxAtSlab = remaining * 0.39;
+    const taxAtSlab = remaining * 0.29;
     tax += taxAtSlab;
     breakdownArray.push({
       label: `Slab ${TAX_SLABS.length + 1}`,
-      rate: '39%',
+      rate: '29%',
       taxable: remaining,
       tax: taxAtSlab,
     });
@@ -218,6 +247,7 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
     details: {
       yearlyBasic,
       festivalExpense,
+      performanceIncentive: performanceIncentive * 12,
       otherAllowance,
       yearlyDearness,
       yearlyUniform,
@@ -231,6 +261,10 @@ export function calculateTax(inputs: TaxInputs): TaxResults {
       buildingInsurance: allowedBuildingIns,
       remoteAreaDeduction,
       foreignAllowanceExemption,
+      childEducationFee: allowedChildEducationFee,
+      donationCharity: allowedDonation,
+      pmDisasterFund: allowedPmFund,
+      startupSeedCapital: allowedStartup,
       otherExemptions,
     },
   };

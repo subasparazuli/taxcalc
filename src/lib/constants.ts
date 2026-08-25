@@ -86,28 +86,29 @@ export const NEPAL_CIVIL_SERVICE_GROUPS: Record<string, { value: string; label: 
 };
 
 // =============================================================================
-// Nepal Government: Designation → Basic Salary mapping (FY 2082/83)
-// Based on: Nepal Civil Service salary scale
+// Nepal Government: Designation → Basic Salary mapping (FY 2083/84)
+// Based on: Nepal Civil Service salary scale (revised ~10% increase)
 // =============================================================================
 export const DESIGNATION_SALARY_MAP: Record<string, number> = {
-  'मुख्य सचिव': 77211,
-  'सचिव': 73082,
-  'सह-सचिव': 56787,
-  'महाशाखा प्रमुख': 56787,
-  'उप-सचिव': 48737,
-  'शाखा प्रमुख': 48737,
-  'शाखा अधिकृत': 43689,
-  'अधिकृत': 43689,
-  'सहायक': 43689,
-  'नायब सुब्बा/लेखापाल': 34730,
-  'प्राविधिक सहायक': 34730,
-  'कम्प्युटर अपरेटर': 34730,
-  'खरिदार': 32902,
-  'सहायक_अनंकित': 32902,
-  'बहिदार': 29200,
-  'कार्यालय सहयोगी': 26082,
-  'सवारी चालक': 26082,
-  'पियन': 26082,
+  'मुख्य सचिव': 84932,
+  'सचिव': 80390,
+  'सह-सचिव': 62466,
+  'महाशाखा प्रमुख': 62466,
+  'उप-सचिव': 53611,
+  'शाखा प्रमुख': 53611,
+  'लेखा अधिकृत': 48057.90,
+  'शाखा अधिकृत': 48058,
+  'अधिकृत': 48058,
+  'सहायक': 48058,
+  'नायब सुब्बा/लेखापाल': 38203,
+  'प्राविधिक सहायक': 38203,
+  'कम्प्युटर अपरेटर': 38203,
+  'खरिदार': 36192,
+  'सहायक_अनंकित': 36192,
+  'बहिदार': 32120,
+  'कार्यालय सहयोगी': 28690,
+  'सवारी चालक': 28690,
+  'पियन': 28690,
 };
 
 // Government fixed monthly/yearly values
@@ -115,16 +116,19 @@ export const GOV_FIXED_VALUES = {
   govInsuranceIncome: 400,    // Rs. 400 monthly
   dearnessAllowance: 5000,    // Rs. 5,000 monthly
   uniformAllowance: 10000,    // Rs. 10,000 yearly
+  buildingInsuranceMax: 10000, // Rs. 10,000 yearly (updated from 5,000)
+  childEducationFeeMax: 25000, // Rs. 25,000 yearly max
+  childEducationFeeRate: 0.25, // 25% of actual payment
 } as const;
 
-// Tax slabs (FY 2082/83)
+// Tax slabs (FY 2083/84)
+// Single: 1st slab 10,00,000 | Couple: 1st slab 12,00,000
 export const TAX_SLABS = [
-  { limit: 500000, rate: 0.01 },
-  { limit: 200000, rate: 0.10 },
-  { limit: 300000, rate: 0.20 },
-  { limit: 1000000, rate: 0.30 },
-  { limit: 3000000, rate: 0.36 },
-  // Remaining above 50L: 39%
+  { limit: 1000000, rate: 0.01 },   // Up to 10 lakh @ 1%
+  { limit: 500000, rate: 0.10 },    // Next 5 lakh @ 10%
+  { limit: 1000000, rate: 0.20 },   // Next 10 lakh @ 20%
+  { limit: 1500000, rate: 0.27 },   // Next 15 lakh @ 27%
+  // Remaining above 40L: 29%
 ] as const;
 
 export const DESIGNATIONS = Object.keys(DESIGNATION_SALARY_MAP);

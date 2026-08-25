@@ -96,6 +96,7 @@ export const PrintableReport = forwardRef<HTMLDivElement, Props>(
     const incomeRows: [string, string][] = [
       [t('monthly_salary').replace(' (रु.)', ''), fmt(r.yearlyBasic)],
       [t('festival_expense').replace(' (स्वत: गणना)', '').replace(' (auto-calculated)', ''), fmt(r.festivalExpense)],
+      [t('performance_incentive').replace(' (रु.)', ''), fmt(r.performanceIncentive)],
       [t('other_allowance').replace(' (रु.)', ''), fmt(r.otherAllowance)],
       [t('dearness_allowance').replace(' (रु.)', ''), fmt(r.yearlyDearness)],
       [t('uniform_allowance').replace(' (रु.)', ''), fmt(r.yearlyUniform)],
@@ -111,6 +112,10 @@ export const PrintableReport = forwardRef<HTMLDivElement, Props>(
       [t('gov_insurance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.govInsuranceExemption)],
       [t('health_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.healthInsurance)],
       [t('building_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.buildingInsurance)],
+      [t('child_education_fee').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.childEducationFee)],
+      [t('donation_charity').replace(' (रु.)', ''), fmt(r.donationCharity)],
+      [t('pm_disaster_fund').replace(' (रु.)', ''), fmt(r.pmDisasterFund)],
+      [t('startup_seed_capital').replace(' (रु.)', ''), fmt(r.startupSeedCapital)],
       [t('remote_area').replace(' (वर्ग)', '').replace(' (Category)', '') + (isNp ? ' छुट' : ' Exemption'), fmt(r.remoteAreaDeduction)],
       [t('foreign_allowance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.foreignAllowanceExemption)],
       [t('other_exemptions').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.otherExemptions)],

@@ -36,6 +36,8 @@ export interface TaxInputs {
   festivalMonth: number; // 1-12 (Nepali month index)
 
   // Allowances
+  performanceIncentive: number;
+  performanceIncentivePercent: number;
   otherAllowance: number;
   dearnessAllowance: number;
   uniformAllowance: number;
@@ -51,6 +53,10 @@ export interface TaxInputs {
   buildingInsurance: number;
   govInsuranceExemption: number;
   foreignAllowanceExemption: number;
+  childEducationFee: number;
+  donationCharity: number;
+  pmDisasterFund: number;
+  startupSeedCapital: number;
   otherExemptions: number;
 }
 
@@ -89,6 +95,7 @@ export interface TaxResults {
   details: {
     yearlyBasic: number;
     festivalExpense: number;
+    performanceIncentive: number;
     otherAllowance: number;
     yearlyDearness: number;
     yearlyUniform: number;
@@ -102,6 +109,10 @@ export interface TaxResults {
     buildingInsurance: number;
     remoteAreaDeduction: number;
     foreignAllowanceExemption: number;
+    childEducationFee: number;
+    donationCharity: number;
+    pmDisasterFund: number;
+    startupSeedCapital: number;
     otherExemptions: number;
   };
 }

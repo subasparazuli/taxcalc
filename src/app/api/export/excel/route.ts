@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
     h1.height = 18;
     const h2 = addRow([isNp ? 'अर्थ मन्त्रालय — आन्तरिक राजस्व विभाग' : 'Ministry of Finance — IRD'], false, 'FF4A6AE5', 'FFDCE6FF');
     h2.height = 15;
-    const h3 = addRow([isNp ? 'आयकर गणना रिपोर्ट — आ.व. २०८२/८३' : 'Income Tax Calculation Report — FY 2082/83'], true, 'FF4A6AE5', 'FFFFFFFF');
+    const h3 = addRow([isNp ? 'आयकर गणना रिपोर्ट — आ.व. २०८३/८४' : 'Income Tax Calculation Report — FY 2083/84'], true, 'FF4A6AE5', 'FFFFFFFF');
     h3.height = 18;
 
     addEmptyRow();
@@ -92,7 +92,8 @@ export async function POST(req: NextRequest) {
     addRow([isNp ? 'विवरण' : 'Description', isNp ? 'रकम (रु.)' : 'Amount (Rs.)', '', ''], true, 'FFF1F5F9', 'FF475569');
     addRow([t('monthly_salary').replace(' (रु.)', ''), fmt(r.yearlyBasic)], false, 'FFFFFFFF');
     addRow([t('festival_expense').replace(' (स्वत: गणना)', '').replace(' (auto-calculated)', ''), fmt(r.festivalExpense)], false, 'FFF8FAFC');
-    addRow([t('other_allowance').replace(' (रु.)', ''), fmt(r.otherAllowance)], false, 'FFFFFFFF');
+    addRow([t('performance_incentive').replace(' (रु.)', ''), fmt(r.performanceIncentive)], false, 'FFFFFFFF');
+    addRow([t('other_allowance').replace(' (रु.)', ''), fmt(r.otherAllowance)], false, 'FFF8FAFC');
     addRow([t('dearness_allowance').replace(' (रु.)', ''), fmt(r.yearlyDearness)], false, 'FFF8FAFC');
     addRow([t('uniform_allowance').replace(' (रु.)', ''), fmt(r.yearlyUniform)], false, 'FFFFFFFF');
     addRow([t('gov_insurance_income').replace(' (रु.)', ''), fmt(r.govInsuranceIncome)], false, 'FFF8FAFC');
@@ -111,6 +112,10 @@ export async function POST(req: NextRequest) {
     addRow([t('gov_insurance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.govInsuranceExemption)], false, 'FFF8FAFC');
     addRow([t('health_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.healthInsurance)], false, 'FFFFFFFF');
     addRow([t('building_insurance').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.buildingInsurance)], false, 'FFF8FAFC');
+    addRow([t('child_education_fee').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.childEducationFee)], false, 'FFFFFFFF');
+    addRow([t('donation_charity').replace(' (रु.)', ''), fmt(r.donationCharity)], false, 'FFF8FAFC');
+    addRow([t('pm_disaster_fund').replace(' (रु.)', ''), fmt(r.pmDisasterFund)], false, 'FFFFFFFF');
+    addRow([t('startup_seed_capital').replace(' (रु.)', ''), fmt(r.startupSeedCapital)], false, 'FFF8FAFC');
     addRow([t('remote_area').replace(' (वर्ग)', '').replace(' (Category)', '') + (isNp ? ' छुट' : ' Exemption'), fmt(r.remoteAreaDeduction)], false, 'FFFFFFFF');
     addRow([t('foreign_allowance_exemption').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.foreignAllowanceExemption)], false, 'FFF8FAFC');
     addRow([t('other_exemptions').replace(' (वार्षिक रु.)', '').replace(' (Yearly रु.)', ''), fmt(r.otherExemptions)], false, 'FFFFFFFF');

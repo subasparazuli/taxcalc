@@ -36,6 +36,8 @@ const DEFAULT_INPUTS: TaxInputs = {
   sameGradeAmount: false,
   technicalGrade: 0,
   festivalMonth: 3,
+  performanceIncentive: 0,
+  performanceIncentivePercent: 10,
   otherAllowance: 0,
   dearnessAllowance: GOV_FIXED_VALUES.dearnessAllowance,
   uniformAllowance: GOV_FIXED_VALUES.uniformAllowance,
@@ -49,6 +51,10 @@ const DEFAULT_INPUTS: TaxInputs = {
   buildingInsurance: 0,
   govInsuranceExemption: GOV_FIXED_VALUES.govInsuranceIncome * 12 * 2,
   foreignAllowanceExemption: 0,
+  childEducationFee: 0,
+  donationCharity: 0,
+  pmDisasterFund: 0,
+  startupSeedCapital: 0,
   otherExemptions: 0,
 };
 
@@ -79,6 +85,7 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
   const { t, lang } = useI18n();
   const [inputs, setInputs] = useState<TaxInputs>({ ...DEFAULT_INPUTS, ...initialData });
   const [results, setResults] = useState<TaxResultsType | null>(null);
+  const [incentiveEditMode, setIncentiveEditMode] = useState(false);
 
   const isGov = inputs.sector === 'gov';
   const isSemi = inputs.sector === 'semi';
@@ -88,6 +95,7 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
   // Apply government auto-fill when sector changes to gov or designation changes
   const applyGovAutoFill = useCallback((prev: TaxInputs): TaxInputs => {
     const salary = prev.designation ? (DESIGNATION_SALARY_MAP[prev.designation] ?? 0) : 0;
+    const monthlySalaryWithGrade = salary + (prev.gradeAmountBefore * prev.totalGrades);
     return {
       ...prev,
       basicSalary: salary,
@@ -96,6 +104,7 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
       govInsuranceIncome: GOV_FIXED_VALUES.govInsuranceIncome,
       govInsuranceExemption: deriveGovInsuranceExemption(GOV_FIXED_VALUES.govInsuranceIncome),
       hasProvidentFund: 'yes',
+      performanceIncentive: Math.round(monthlySalaryWithGrade * prev.performanceIncentivePercent / 100),
     };
   }, []);
 
@@ -107,6 +116,7 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
     uniformAllowance: 0,
     govInsuranceIncome: 0,
     govInsuranceExemption: 0,
+    performanceIncentive: 0,
   }), []);
 
   // Handle sector change
@@ -140,6 +150,18 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
       // Auto-update gov insurance exemption
       if (key === 'govInsuranceIncome') {
         next.govInsuranceExemption = deriveGovInsuranceExemption(value as number);
+      }
+      // Recompute performance incentive when relevant fields change
+      if (
+        key === 'basicSalary' ||
+        key === 'gradeAmountBefore' ||
+        key === 'gradeAmountAfter' ||
+        key === 'totalGrades' ||
+        key === 'sameGradeAmount' ||
+        key === 'performanceIncentivePercent'
+      ) {
+        const monthlySalaryWithGrade = next.basicSalary + (next.gradeAmountBefore * next.totalGrades);
+        next.performanceIncentive = Math.round(monthlySalaryWithGrade * next.performanceIncentivePercent / 100);
       }
       return next;
     });
@@ -338,7 +360,7 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
                     onChange={(e) => set('remoteArea', e.target.value as TaxInputs['remoteArea'])}
                   >
                     <option value="none">{t('none')}</option>
-                    <option value="A">{t('area_a')} (रु. 5,00,000)</option>
+                    <option value="A">{t('area_a')} (रु. 50,000)</option>
                     <option value="B">{t('area_b')} (रु. 40,000)</option>
                     <option value="C">{t('area_c')} (रु. 30,000)</option>
                     <option value="D">{t('area_d')} (रु. 20,000)</option>
@@ -511,6 +533,52 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
             </FormGroup>
 
             {isGovOrSemi && (
+              <FormGroup
+                id="performanceIncentive"
+                label={t('performance_incentive')}
+                hint={`${inputs.performanceIncentivePercent}% ${t('performance_incentive_percent')}`}
+                autoHint
+              >
+                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                  <input
+                    id="performanceIncentive"
+                    type="number"
+                    min="0"
+                    className="form-input auto-filled"
+                    value={inputs.performanceIncentive || ''}
+                    readOnly
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setIncentiveEditMode(!incentiveEditMode)}
+                    style={{ flexShrink: 0, fontSize: '0.75rem', padding: '0.35rem 0.6rem' }}
+                    title="Edit percentage"
+                  >
+                    {incentiveEditMode ? '✓' : '✏️'}
+                  </button>
+                </div>
+                {incentiveEditMode && (
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.5rem' }}>
+                    <input
+                      id="performanceIncentivePercent"
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.5"
+                      className="form-input"
+                      value={inputs.performanceIncentivePercent}
+                      onChange={(e) => set('performanceIncentivePercent', n(e.target.value))}
+                      style={{ width: '80px', textAlign: 'center' }}
+                    />
+                    <span style={{ fontSize: '0.8rem', color: 'var(--muted)', whiteSpace: 'nowrap' }}>%</span>
+                  </div>
+                )}
+              </FormGroup>
+            )}
+
+            {isGovOrSemi && (
               <>
                 <FormGroup
                   id="dearnessAllowance"
@@ -678,6 +746,50 @@ export default function TaxCalculator({ initialData }: { initialData?: Partial<T
                 className="form-input"
                 value={inputs.otherExemptions || ''}
                 onChange={(e) => set('otherExemptions', n(e.target.value))}
+              />
+            </FormGroup>
+
+            <FormGroup id="childEducationFee" label={t('child_education_fee')}>
+              <input
+                id="childEducationFee"
+                type="number"
+                min="0"
+                className="form-input"
+                value={inputs.childEducationFee || ''}
+                onChange={(e) => set('childEducationFee', n(e.target.value))}
+              />
+            </FormGroup>
+
+            <FormGroup id="donationCharity" label={t('donation_charity')}>
+              <input
+                id="donationCharity"
+                type="number"
+                min="0"
+                className="form-input"
+                value={inputs.donationCharity || ''}
+                onChange={(e) => set('donationCharity', n(e.target.value))}
+              />
+            </FormGroup>
+
+            <FormGroup id="pmDisasterFund" label={t('pm_disaster_fund')}>
+              <input
+                id="pmDisasterFund"
+                type="number"
+                min="0"
+                className="form-input"
+                value={inputs.pmDisasterFund || ''}
+                onChange={(e) => set('pmDisasterFund', n(e.target.value))}
+              />
+            </FormGroup>
+
+            <FormGroup id="startupSeedCapital" label={t('startup_seed_capital')}>
+              <input
+                id="startupSeedCapital"
+                type="number"
+                min="0"
+                className="form-input"
+                value={inputs.startupSeedCapital || ''}
+                onChange={(e) => set('startupSeedCapital', n(e.target.value))}
               />
             </FormGroup>
           </div>

@@ -77,6 +77,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     technical_grade: 'Technical Grade Monthly (रु.)',
     gov_insurance_income: 'Gov. Insurance Contribution Monthly (रु.)',
     festival_expense: 'Festival Expense (auto-calculated)',
+    performance_incentive: 'Performance Incentive Monthly (रु.)',
+    performance_incentive_percent: '% of Salary with Grade',
     other_allowance: 'Other Allowances Yearly (रु.)',
     dearness_allowance: 'Dearness Allowance Monthly (रु.)',
     uniform_allowance: 'Uniform Allowance Yearly (रु.)',
@@ -92,6 +94,10 @@ export const translations: Record<Lang, Record<string, string>> = {
     building_insurance: 'Building Insurance (Yearly रु.)',
     gov_insurance_exemption: 'Government Insurance Exemption (Yearly रु.)',
     foreign_allowance_exemption: 'Foreign Allowance Exemption (Yearly रु.)',
+    child_education_fee: 'Children Education Fee (Yearly रु.)',
+    donation_charity: 'Donation to Tax-exempt Organizations (रु.)',
+    pm_disaster_fund: 'PM Disaster Relief Fund (रु.)',
+    startup_seed_capital: 'Startup Seed Capital Grant (रु.)',
     other_exemptions: 'Other Legal Exemptions (Yearly रु.)',
 
     // Results
@@ -191,6 +197,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     technical_grade: 'प्राविधिक ग्रेड मासिक (रु.)',
     gov_insurance_income: 'सरकारी बीमा योगदान मासिक (रु.)',
     festival_expense: 'चाडपर्व खर्च (स्वत: गणना)',
+    performance_incentive: 'प्रोत्साहन भत्ता मासिक (रु.)',
+    performance_incentive_percent: 'तलब र ग्रेडको %',
     other_allowance: 'अन्य भत्ताहरू वार्षिक (रु.)',
     dearness_allowance: 'महंगी भत्ता मासिक (रु.)',
     uniform_allowance: 'पोसाक भत्ता वार्षिक (रु.)',
@@ -206,6 +214,10 @@ export const translations: Record<Lang, Record<string, string>> = {
     building_insurance: 'भवन बीमा (वार्षिक रु.)',
     gov_insurance_exemption: 'सरकारी बीमा छुट (वार्षिक रु.)',
     foreign_allowance_exemption: 'वैदेशिक भत्ता छुट (वार्षिक रु.)',
+    child_education_fee: 'सन्तती शिक्षण शुल्क (वार्षिक रु.)',
+    donation_charity: 'कर छुट संस्थालाई चन्दा/उपहार (रु.)',
+    pm_disaster_fund: 'प्र.म. दैवी प्रकोप उद्वार कोष (रु.)',
+    startup_seed_capital: 'स्टार्ट अप बीउ पुँजी अनुदान (रु.)',
     other_exemptions: 'अन्य कानुनी छुट (वार्षिक रु.)',
 
     // Results
